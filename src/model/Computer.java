@@ -15,10 +15,5 @@ public abstract class Computer {
     public String getName() { return name; }
     public String getCategory() { return category; }
 
-    // The class is immutable on purpose: to "edit" a computer, the service creates a new
-    // Computer with the same id and the repository replaces the old one.
-
-    // TODO (only if you do file storage): decide where the file format lives.
-    //   Suggestion: leave it to the repository (e.g., "1,PC-001,Gaming"), not here.
-    // TODO (optional): replace the String category with a Category enum.
+    public abstract double getHourlyRate();
 }

@@ -2,16 +2,18 @@ package service;
 
 import model.*;
 import repository.ComputerRepository;
+import repository.SessionRepository;
 
 import java.util.List;
 
 public class ComputerService {
     private static final int NO_ID = -1;
-    private int nextId = 1;
     private final ComputerRepository repository;
+    private final SessionRepository sessionRepository;
 
-    public ComputerService(ComputerRepository repository) {
+    public ComputerService(ComputerRepository repository, SessionRepository sessionRepository) {
         this.repository = repository;
+        this.sessionRepository = sessionRepository;
     }
 
     public List<Computer> getAllComputers() {
@@ -21,46 +23,40 @@ public class ComputerService {
     public void addComputer(String name, String category) {
         String cleanName = name.trim();
         validateName(cleanName, NO_ID);
-        repository.add(createComputer(nextId++, cleanName, category));
+        repository.add(createComputer(repository.nextId(), cleanName, category));
     }
 
     // helper
     private Computer createComputer(int id, String name, String category) {
-        Computer newComputer = null;
         if (category.equals("Standard")) {
-            newComputer = new StandardComputer(
-                id, name, category, true);
+            return new StandardComputer(id, name, category);
         } else if (category.equals("Gaming")) {
-            newComputer = new GamingComputer(
-                id, name, category, true);
+            return new GamingComputer(id, name, category);
         } else if (category.equals("Premium")) {
-            newComputer = new PremiumComputer(
-                id, name, category, true);
-        } else {
-            throw new IllegalArgumentException("Invalid computer category.");
+            return new PremiumComputer(id, name, category);
         }
-        return newComputer;
+        throw new IllegalArgumentException("Invalid computer category.");
     }
 
     public void updateComputer(Computer computer, String name, String category) {
         String cleanName = name.trim();
         validateName(cleanName, computer.getId());
-        if (!computer.isAvailable()) {
-            throw new IllegalStateException(
-                "Cannot update a computer while it is in use."
-            );
-        }
+        requireNoOpenSession(computer, "update");
         repository.update(createComputer(computer.getId(), cleanName, category));
     }
 
     public void deleteComputer(Computer computer) {
-        if (!computer.isAvailable()) {
-            throw new IllegalStateException(
-                "Cannot delete a computer while it is in use."
-            );
-        }
+        requireNoOpenSession(computer, "delete");
         // TODO (later): decide what happens to the computer's past session history.
         repository.deleteById(computer.getId());
+    }
+
+    // helper: "open" = active, or ended but not yet paid
+    private void requireNoOpenSession(Computer computer, String action) {
+        if (sessionRepository.findOpenByComputerId(computer.getId()) != null) {
+            throw new IllegalArgumentException(
+                "Cannot " + action + " a computer that has an open session.");
+        }
     }
 
     // helper

@@ -5,4 +5,9 @@ public class StandardComputer extends Computer{
         super(id, name, category);
         System.out.println("standard computer created");
     }
+
+    @Override
+    public double getHourlyRate() {
+        return 30.0;
+    }
 }

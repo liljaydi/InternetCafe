@@ -4,10 +4,14 @@ import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 
 import java.awt.*;
+import java.util.function.Consumer;
 
 public class SidebarPanel extends JPanel {
+    public static final String PAGE_DASHBOARD = "dashboard";
+    public static final String PAGE_COMPUTERS = "computers";
+    public static final String PAGE_SESSIONS = "sessions";
 
-    public SidebarPanel() {
+    public SidebarPanel(Consumer<String> onNavigate) {
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         setBorder(new EmptyBorder(20, 20, 20, 20));
         setPreferredSize(new Dimension(220, 0));
@@ -20,20 +24,9 @@ public class SidebarPanel extends JPanel {
         computers.setMaximumSize(new Dimension(180, 30));
         sessions.setMaximumSize(new Dimension(180, 30));
 
-        dashboard.addActionListener(e -> {
-            // TODO: Ask MainFrame to show the Dashboard panel
-            // (for example, CardLayout.show(contentPanel, "dashboard")).
-            // The sidebar should not know about the panels, so pass it a callback
-            // or listener from MainFrame instead of referencing the panels here.
-        });
-
-        computers.addActionListener(e -> {
-            // TODO: Ask MainFrame to show the Computer Manager panel.
-        });
-
-        sessions.addActionListener(e -> {
-            // TODO: Ask MainFrame to show the Sessions History panel.
-        });
+        dashboard.addActionListener(e -> onNavigate.accept(PAGE_DASHBOARD));
+        computers.addActionListener(e -> onNavigate.accept(PAGE_COMPUTERS));
+        sessions.addActionListener(e -> onNavigate.accept(PAGE_SESSIONS));
 
         add(dashboard);
         add(Box.createVerticalStrut(5));

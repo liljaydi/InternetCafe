@@ -9,12 +9,17 @@ public class ComputerRepository {
 
     // Responsibility: store and load computers. No rules, no Swing.
     private final List<Computer> computers = new ArrayList<>();
+    private int nextId = 1;
 
     public ComputerRepository() {
         // TODO (optional, file storage): load data/computers.txt into `computers` here.
         //   - create the file/folder if missing
         //   - parse each line ("id,name,category") into a Computer
         //   - set nextId to (highest id found) + 1 so ids are never reused
+    }
+
+    public int nextId() {
+        return nextId++;
     }
 
     public List<Computer> findAll() {

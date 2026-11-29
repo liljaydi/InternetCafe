@@ -16,8 +16,6 @@ import ui.TableButtons.ButtonRenderer;
 
 public class ComputerManagerPanel extends JPanel {
     // constants
-    private static final int COL_NAME     = 0;
-    private static final int COL_CATEGORY = 1;
     private static final int COL_UPDATE   = 2;
     private static final int COL_DELETE   = 3;
 

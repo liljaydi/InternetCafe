@@ -5,4 +5,9 @@ public class GamingComputer extends Computer{
         super(id, name, category);
         System.out.println("gaming computer created");
     }
+
+    @Override
+    public double getHourlyRate() {
+        return 60.0;
+    }
 }

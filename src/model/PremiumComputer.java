@@ -5,4 +5,9 @@ public class PremiumComputer extends Computer{
         super(id, name, category);
         System.out.println("premium computer created");
     }
+
+    @Override
+    public double getHourlyRate() {
+        return 45.0;
+    }
 }

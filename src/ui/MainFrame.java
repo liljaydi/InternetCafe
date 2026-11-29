@@ -1,31 +1,39 @@
 package ui;
 
-import service.ComputerService;
+import service.*;
 
 import javax.swing.*;
 import java.awt.*;
 
 public class MainFrame extends JFrame {
-
-    public MainFrame(ComputerService computerService) {
+    public MainFrame(ComputerService computerService, SessionService sessionService) {
         setTitle("Internet Cafe Management System");
         setSize(1000, 700);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         JPanel mainPanel = new JPanel(new BorderLayout());
+        CardLayout cardLayout = new CardLayout();
+        JPanel contentPanel = new JPanel(cardLayout);
 
-        SidebarPanel sidebar = new SidebarPanel();
-        ComputerManagerPanel content = new ComputerManagerPanel(computerService);
+        DashboardPanel dashboard = new DashboardPanel(computerService, sessionService);
+        ComputerManagerPanel computers = new ComputerManagerPanel(computerService);
 
-        // TODO (later): replace the direct `content` with a content panel that uses CardLayout,
-        // holding Dashboard, Computer Manager, Sessions History. The sidebar buttons will
-        // switch cards (see the TODOs in SidebarPanel).
+        contentPanel.add(dashboard, SidebarPanel.PAGE_DASHBOARD);
+        contentPanel.add(computers, SidebarPanel.PAGE_COMPUTERS);
+
+        SidebarPanel sidebar = new SidebarPanel(page -> {
+            // this updates the dashboard UI everytime we navigate to dashboard
+            if (page.equals(SidebarPanel.PAGE_DASHBOARD)) {
+                dashboard.refresh();
+            }
+            // handles the actual switching
+            cardLayout.show(contentPanel, page);
+        });
 
         mainPanel.add(sidebar, BorderLayout.WEST);
-        mainPanel.add(content, BorderLayout.CENTER);
+        mainPanel.add(contentPanel, BorderLayout.CENTER);
 
         setContentPane(mainPanel);
-
         setLocationRelativeTo(null);
         setVisible(true);
     }
