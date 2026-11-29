@@ -21,10 +21,13 @@ public class Main {
                 // 5. session service - executes CRUD operations for sessions
                 // 6. rate service - manages rates for standard, gaming, and premium computers
 
-                // helper classes (3)
-                // 1. FileStorage - the only class that reads/writes files
-                // 2. StorageException - thrown when a file can't be read or saved
-                // 3. ComputerFactory - creates the right computer subclass from a category
+                // helper class
+                // 1. FileStorage - the only class that reads/writes files 
+                // (repository package)
+                // 2. StorageException - thrown when a file can't be read or saved 
+                // (repository package)
+                // 3. ComputerFactory - creates the right computer subclass from a category 
+                // (model package)
 
                 // the application has 5 object models
                 // 1. Computer - super class (abstract)
