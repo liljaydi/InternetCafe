@@ -55,7 +55,7 @@ public class DashboardPanel extends JPanel {
 
         refresh();
 
-        // once per second: redraw the boxes and the elapsed time
+        // once per second: redraw the boxes, update elapsed time, and calculate cost
         new Timer(1000, e -> tick()).start();
     }
 
@@ -127,8 +127,8 @@ public class DashboardPanel extends JPanel {
         infoPanel.add(row.value, gbc);
     }
 
-    // Reloads the boxes and the form, keeping the selected computer.
-    // MainFrame calls this when the Dashboard is shown (computers may have changed).
+    // reloads the boxes and the form, keeping the selected computer.
+    // mainFrame calls this when the Dashboard is shown (computers may have changed).
     public void refresh() {
         Computer selected = list.getSelectedValue();
         int selectedId = (selected == null) ? -1 : selected.getId();
@@ -188,7 +188,7 @@ public class DashboardPanel extends JPanel {
                 break;
             case ACTIVE:
                 statusLabel.setText("In use");
-                actionButton.setText("End Session");   // TODO (optional): confirm dialog before ending
+                actionButton.setText("End Session");
                 actionButton.setEnabled(true);
                 showSessionRows(sessionService.getOpenSession(computer.getId()), state);
                 break;

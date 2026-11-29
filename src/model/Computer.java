@@ -9,6 +9,9 @@ public abstract class Computer {
         this.id = id;
         this.name = name;
         this.category = category;
+        System.out.println(category + " computer added");
+        System.out.println("name : " + name);
+        System.out.println("id   : " + id + "\n");
     }
 
     public int getId() { return id; }

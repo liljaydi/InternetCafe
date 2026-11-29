@@ -8,8 +8,8 @@ public class Session {
     private final int computerId;
     private final String customerName;
     private final LocalDateTime startTime;
-    private final double ratePerHour;      // saved at start, so later rate changes don't affect it
-    private final LocalDateTime endTime;   // null = still active
+    private final double ratePerHour; // saved at start, so later rate changes don't affect it
+    private final LocalDateTime endTime; // null = still active
     private final boolean paid;
 
     public Session(int id, int computerId, String customerName, LocalDateTime startTime,
@@ -33,7 +33,6 @@ public class Session {
 
     public boolean isActive() { return endTime == null; }
 
-    // Immutable like Computer: these return a new Session, and the repository replaces the old one.
     public Session end(LocalDateTime when) {
         return new Session(id, computerId, customerName, startTime, ratePerHour, when, paid);
     }
@@ -42,18 +41,14 @@ public class Session {
         return new Session(id, computerId, customerName, startTime, ratePerHour, endTime, true);
     }
 
-    /** Active session: time until `now`. Ended session: the final duration. */
+    // active session: time until 'now'. Ended session: the final duration
     public Duration getElapsed(LocalDateTime now) {
         LocalDateTime until = (endTime != null) ? endTime : now;
         return Duration.between(startTime, until);
     }
 
-    /** Billed per second. */
+    // billed per second
     public double getCost(LocalDateTime now) {
         return getElapsed(now).getSeconds() * ratePerHour / 3600.0;
     }
-
-    // TODO (optional): store a computerName snapshot so history still shows the name
-    //   after a computer is renamed or deleted.
-    // TODO (optional): use BigDecimal for money.
 }

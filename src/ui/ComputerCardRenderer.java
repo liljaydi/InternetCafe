@@ -13,6 +13,7 @@ import java.time.LocalDateTime;
 public class ComputerCardRenderer extends JPanel implements ListCellRenderer<Computer> {
     private static final Color AVAILABLE = new Color(46, 160, 90);
     private static final Color IN_USE = new Color(200, 60, 60);
+    private static final Color PENDING_PAYMENT = new Color(230, 180, 50);
     private static final Color SELECTED_OUTLINE = new Color(40, 40, 40);
 
     private final SessionService sessionService;
@@ -44,11 +45,23 @@ public class ComputerCardRenderer extends JPanel implements ListCellRenderer<Com
         int index, boolean isSelected, boolean cellHasFocus
     ) {
         Session open = sessionService.getOpenSession(computer.getId());
-        boolean inUse = open != null && open.isActive();   // ended-but-unpaid shows as available (green)
+        boolean inUse = open != null && open.isActive();
+        boolean pendingPayment = open != null && !open.isActive() && !open.isPaid();
 
-        setBackground(inUse ? IN_USE : AVAILABLE);
+        setBackground(
+            inUse ? IN_USE 
+            : pendingPayment ? PENDING_PAYMENT 
+            : AVAILABLE
+        );
+
         categoryLabel.setText(computer.getCategory());
-        statusLabel.setText(inUse ? Formats.duration(open.getElapsed(LocalDateTime.now())) : "Available");
+
+        statusLabel.setText(
+            inUse ? Formats.duration(open.getElapsed(LocalDateTime.now()))
+            : pendingPayment ? "Pending"
+            : "Available"
+        );
+
         nameLabel.setText(computer.getName());
 
         // the outer border makes the gap between boxes; it turns dark when selected
