@@ -31,14 +31,7 @@ public class ComputerService {
 
     // helper
     private Computer createComputer(int id, String name, String category) {
-        if (category.equals("Standard")) {
-            return new StandardComputer(id, name, category);
-        } else if (category.equals("Gaming")) {
-            return new GamingComputer(id, name, category);
-        } else if (category.equals("Premium")) {
-            return new PremiumComputer(id, name, category);
-        }
-        throw new IllegalArgumentException("Invalid computer category.");
+        return ComputerFactory.create(id, name, category);
     }
 
     public void updateComputer(Computer computer, String name, String category) {
@@ -65,6 +58,9 @@ public class ComputerService {
     private void validateName(String name, int ignoreId) {
         if (name.isEmpty()) {
             throw new IllegalArgumentException("Computer name is required.");
+        }
+        if (name.contains("|")) {
+            throw new IllegalArgumentException("Computer name cannot contain the | character.");
         }
         if (isDuplicateName(name, ignoreId)) {
             throw new IllegalArgumentException("A computer named \"" + name + "\" already exists.");

@@ -3,7 +3,10 @@ package service;
 import model.GamingComputer;
 import model.PremiumComputer;
 import model.StandardComputer;
+import repository.RateRepository;
+import repository.StorageException;
 
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -12,6 +15,20 @@ import java.util.Map;
 
 public class RateService {
     public static final List<String> CATEGORIES = List.of("Standard", "Gaming", "Premium");
+    private final RateRepository repository;
+
+    // applies the saved rates (if any) before the UI exists
+    public RateService(RateRepository repository) {
+        this.repository = repository;
+        Map<String, Double> saved = repository.load();
+        if (!saved.isEmpty()) {
+            try {
+                setRates(saved);
+            } catch (IllegalArgumentException e) {
+                throw new StorageException("The saved rates are invalid: " + e.getMessage(), e);
+            }
+        }
+    }
 
     public double getRate(String category) {
         switch (category) {
@@ -36,6 +53,7 @@ public class RateService {
         for (Map.Entry<String, Double> entry : rates.entrySet()) {
             applyRate(entry.getKey(), entry.getValue());
         }
+        repository.save(currentRates());
     }
 
     private void applyRate(String category, double rate) {
@@ -44,5 +62,13 @@ public class RateService {
             case "Gaming":   GamingComputer.setRate(rate);   break;
             case "Premium":  PremiumComputer.setRate(rate);  break;
         }
+    }
+
+    private Map<String, Double> currentRates() {
+        Map<String, Double> rates = new LinkedHashMap<>();
+        for (String category : CATEGORIES) {
+            rates.put(category, getRate(category));
+        }
+        return rates;
     }
 }
