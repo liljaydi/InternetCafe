@@ -6,16 +6,18 @@ import java.time.LocalDateTime;
 public class Session {
     private final int id;
     private final int computerId;
+    private final String computerName; // saved at start, so history keeps it after a rename or delete
     private final String customerName;
     private final LocalDateTime startTime;
     private final double ratePerHour; // saved at start, so later rate changes don't affect it
     private final LocalDateTime endTime; // null = still active
     private final boolean paid;
 
-    public Session(int id, int computerId, String customerName, LocalDateTime startTime,
-                   double ratePerHour, LocalDateTime endTime, boolean paid) {
+    public Session(int id, int computerId, String computerName, String customerName,
+        LocalDateTime startTime, double ratePerHour, LocalDateTime endTime, boolean paid) {
         this.id = id;
         this.computerId = computerId;
+        this.computerName = computerName;
         this.customerName = customerName;
         this.startTime = startTime;
         this.ratePerHour = ratePerHour;
@@ -25,6 +27,7 @@ public class Session {
 
     public int getId() { return id; }
     public int getComputerId() { return computerId; }
+    public String getComputerName() { return computerName; }
     public String getCustomerName() { return customerName; }
     public LocalDateTime getStartTime() { return startTime; }
     public double getRatePerHour() { return ratePerHour; }
@@ -34,11 +37,11 @@ public class Session {
     public boolean isActive() { return endTime == null; }
 
     public Session end(LocalDateTime when) {
-        return new Session(id, computerId, customerName, startTime, ratePerHour, when, paid);
+        return new Session(id, computerId, computerName, customerName, startTime, ratePerHour, when, paid);
     }
 
     public Session markPaid() {
-        return new Session(id, computerId, customerName, startTime, ratePerHour, endTime, true);
+        return new Session(id, computerId, computerName, customerName, startTime, ratePerHour, endTime, true);
     }
 
     // active session: time until 'now'. Ended session: the final duration

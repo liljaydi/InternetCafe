@@ -6,6 +6,8 @@ import repository.ComputerRepository;
 import repository.SessionRepository;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 public class SessionService {
@@ -32,7 +34,8 @@ public class SessionService {
         if (getOpenSession(computerId) != null) {
             throw new IllegalArgumentException("This computer already has an open session.");
         }
-        sessionRepository.add(computerId, DEFAULT_CUSTOMER, LocalDateTime.now(), rateFor(computer));
+        sessionRepository.add(computerId, computer.getName(), DEFAULT_CUSTOMER,
+            LocalDateTime.now(), rateFor(computer));
     }
 
     private double rateFor(Computer computer) {
@@ -61,5 +64,17 @@ public class SessionService {
     // for the Sessions History panel
     public List<Session> getAllSessions() {
         return sessionRepository.findAll();
+    }
+
+    // finished sessions only (ended and paid), most recently ended first
+    public List<Session> getHistory() {
+        List<Session> history = new ArrayList<>();
+        for (Session s : sessionRepository.findAll()) {
+            if (!s.isActive() && s.isPaid()) {
+                history.add(s);
+            }
+        }
+        history.sort(Comparator.comparing(Session::getEndTime).reversed());
+        return history;
     }
 }

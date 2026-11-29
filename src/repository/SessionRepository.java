@@ -24,15 +24,13 @@ public class SessionRepository {
         return null;
     }
 
-    public Session add(int computerId, String customerName, LocalDateTime startTime, double ratePerHour) {
-        Session session = new Session(nextId++, computerId, customerName, startTime, ratePerHour, null, false);
+    public Session add(int computerId, String computerName, String customerName,
+        LocalDateTime startTime, double ratePerHour) {
+        Session session = new Session(nextId++, computerId, computerName, customerName,
+            startTime, ratePerHour, null, false);
         sessions.add(session);
         System.out.println("computer added in session");
-        System.out.println("computer ID : " + computerId);
-        System.out.println("current rate: ");
-        System.out.println(StandardComputer.getRate() + " - Standard");
-        System.out.println(GamingComputer.getRate() + " - Gaming");
-        System.out.println(PremiumComputer.getRate() + " - Premium" + "\n");
+        System.out.println("computer ID : " + computerId + "\n");
         return session;
     }
 
