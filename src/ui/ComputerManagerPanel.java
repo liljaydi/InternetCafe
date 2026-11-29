@@ -1,6 +1,7 @@
 package ui;
 
 import service.ComputerService;
+import service.RateService;
 import model.Computer;
 
 import javax.swing.*;
@@ -38,7 +39,7 @@ public class ComputerManagerPanel extends JPanel {
     private List<Computer> computers = new ArrayList<>();
     private Computer editingComputer = null;
 
-    public ComputerManagerPanel(ComputerService service) {
+    public ComputerManagerPanel(ComputerService service, RateService rateService) {
         this.service = service;
 
         setLayout(new BorderLayout(15, 15));
@@ -50,7 +51,7 @@ public class ComputerManagerPanel extends JPanel {
 
         JPanel content = new JPanel(new BorderLayout(15, 15));
         content.add(createListPanel(), BorderLayout.CENTER);
-        content.add(createFormPanel(), BorderLayout.EAST);
+        content.add(createRightPanel(rateService), BorderLayout.EAST);
         add(content, BorderLayout.CENTER);
 
         updateFormMode();
@@ -102,14 +103,24 @@ public class ComputerManagerPanel extends JPanel {
         column.setPreferredWidth(width);
     }
 
+    // right side: the add/edit form on top, the hourly rates below it
+    private JPanel createRightPanel(RateService rateService) {
+        JPanel stack = new JPanel(new BorderLayout(0, 15));
+        stack.add(createFormPanel(), BorderLayout.NORTH);
+        stack.add(new RatePanel(rateService), BorderLayout.CENTER);
+
+        JPanel right = new JPanel(new BorderLayout());
+        right.add(stack, BorderLayout.NORTH);   // keeps both boxes at their natural height
+        right.setPreferredSize(new Dimension(FORM_WIDTH, 0));
+        return right;
+    }
+
     // form (right side)
     private JPanel createFormPanel() {
         formPanel = new JPanel(new BorderLayout());
         formBorder = BorderFactory.createTitledBorder("Add Computer");
         formPanel.setBorder(BorderFactory.createCompoundBorder(
             formBorder, new EmptyBorder(5, 10, 10, 10)));
-        formPanel.setPreferredSize(new Dimension(FORM_WIDTH, 0));
-        formPanel.setMinimumSize(new Dimension(FORM_WIDTH, 0));
 
         nameField = new JTextField();
         categoryComboBox = new JComboBox<>(new String[]{"Standard", "Gaming", "Premium"});

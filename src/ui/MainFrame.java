@@ -6,7 +6,11 @@ import javax.swing.*;
 import java.awt.*;
 
 public class MainFrame extends JFrame {
-    public MainFrame(ComputerService computerService, SessionService sessionService) {
+    public MainFrame(
+        ComputerService computerService, 
+        SessionService sessionService, 
+        RateService rateService
+    ) {
         setTitle("Internet Cafe Management System");
         setSize(1000, 700);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -16,7 +20,7 @@ public class MainFrame extends JFrame {
         JPanel contentPanel = new JPanel(cardLayout);
 
         DashboardPanel dashboard = new DashboardPanel(computerService, sessionService);
-        ComputerManagerPanel computers = new ComputerManagerPanel(computerService);
+        ComputerManagerPanel computers = new ComputerManagerPanel(computerService, rateService);
 
         contentPanel.add(dashboard, SidebarPanel.PAGE_DASHBOARD);
         contentPanel.add(computers, SidebarPanel.PAGE_COMPUTERS);

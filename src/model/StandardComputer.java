@@ -1,12 +1,17 @@
 package model;
 
-public class StandardComputer extends Computer{
+public class StandardComputer extends Computer {
+    private static double rate = 30.0;
+
     public StandardComputer(int id, String name, String category) {
         super(id, name, category);
     }
 
+    public static double getRate() { return rate; }
+    public static void setRate(double newRate) { rate = newRate; }
+
     @Override
     public double getHourlyRate() {
-        return 30.0;
+        return rate;
     }
 }

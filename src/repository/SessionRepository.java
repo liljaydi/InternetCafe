@@ -1,6 +1,6 @@
 package repository;
 
-import model.Session;
+import model.*;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -28,7 +28,11 @@ public class SessionRepository {
         Session session = new Session(nextId++, computerId, customerName, startTime, ratePerHour, null, false);
         sessions.add(session);
         System.out.println("computer added in session");
-        System.out.println("computer ID : " + computerId + "\n");
+        System.out.println("computer ID : " + computerId);
+        System.out.println("current rate: ");
+        System.out.println(StandardComputer.getRate() + " - Standard");
+        System.out.println(GamingComputer.getRate() + " - Gaming");
+        System.out.println(PremiumComputer.getRate() + " - Premium" + "\n");
         return session;
     }
 
