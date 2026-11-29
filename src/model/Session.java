@@ -6,11 +6,11 @@ import java.time.LocalDateTime;
 public class Session {
     private final int id;
     private final int computerId;
-    private final String computerName; // saved at start, so history keeps it after a rename or delete
+    private final String computerName;
     private final String customerName;
     private final LocalDateTime startTime;
-    private final double ratePerHour; // saved at start, so later rate changes don't affect it
-    private final LocalDateTime endTime; // null = still active
+    private final double ratePerHour;
+    private final LocalDateTime endTime;
     private final boolean paid;
 
     public Session(int id, int computerId, String computerName, String customerName,
@@ -44,7 +44,8 @@ public class Session {
         return new Session(id, computerId, computerName, customerName, startTime, ratePerHour, endTime, true);
     }
 
-    // active session: time until 'now'. Ended session: the final duration
+    // returns the current duration of the session
+    // and ended session duration
     public Duration getElapsed(LocalDateTime now) {
         LocalDateTime until = (endTime != null) ? endTime : now;
         return Duration.between(startTime, until);

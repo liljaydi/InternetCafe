@@ -47,7 +47,7 @@ public class ComputerCardRenderer extends JPanel implements ListCellRenderer<Com
         Session open = sessionService.getOpenSession(computer.getId());
         boolean inUse = open != null && open.isActive();
         boolean pendingPayment = open != null && !open.isActive() && !open.isPaid();
-
+        
         setBackground(
             inUse ? IN_USE 
             : pendingPayment ? PENDING_PAYMENT 

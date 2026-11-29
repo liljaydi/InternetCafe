@@ -21,7 +21,6 @@ public class SessionService {
         this.computerRepository = computerRepository;
     }
 
-    // active or ended-but-unpaid session of this computer. Null = the computer is idle
     public Session getOpenSession(int computerId) {
         return sessionRepository.findOpenByComputerId(computerId);
     }
@@ -59,11 +58,6 @@ public class SessionService {
             throw new IllegalArgumentException("End the session before confirming payment.");
         }
         sessionRepository.update(open.markPaid());
-    }
-
-    // for the Sessions History panel
-    public List<Session> getAllSessions() {
-        return sessionRepository.findAll();
     }
 
     // finished sessions only (ended and paid), most recently ended first

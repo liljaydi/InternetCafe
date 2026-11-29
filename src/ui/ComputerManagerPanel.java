@@ -19,10 +19,8 @@ public class ComputerManagerPanel extends JPanel {
     // constants
     private static final int COL_UPDATE   = 2;
     private static final int COL_DELETE   = 3;
-
     private static final int FORM_WIDTH = 300;
     private static final int ACTION_COL_WIDTH = 80;
-
     private final ComputerService service;
 
     // components

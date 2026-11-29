@@ -11,30 +11,26 @@ import java.awt.*;
 import java.time.LocalDateTime;
 
 public class DashboardPanel extends JPanel {
+    // constants
     private static final int FORM_WIDTH = 320;
     private static final int BOX_WIDTH = 130;
     private static final int BOX_HEIGHT = 90;
-
     private enum ViewState { NO_SELECTION, IDLE, ACTIVE, PENDING_PAYMENT }
-
     private final ComputerService computerService;
     private final SessionService sessionService;
 
     // components
     private final DefaultListModel<Computer> listModel = new DefaultListModel<>();
     private JList<Computer> list;
-
     private final JLabel nameLabel = new JLabel(" ");
     private final JLabel categoryLabel = new JLabel(" ");
     private final JLabel statusLabel = new JLabel(" ");
-
     private final JPanel infoPanel = new JPanel(new GridBagLayout());
     private final InfoRow customerRow = new InfoRow();
     private final InfoRow startRow = new InfoRow();
     private final InfoRow endRow = new InfoRow();
     private final InfoRow durationRow = new InfoRow();
     private final InfoRow costRow = new InfoRow();
-
     private JButton actionButton;
 
     public DashboardPanel(ComputerService computerService, SessionService sessionService) {
@@ -249,7 +245,8 @@ public class DashboardPanel extends JPanel {
 
     // runs every second
     private void tick() {
-        list.repaint();   // box colors and live timers
+        // box colors and live timers
+        list.repaint();
 
         if (currentState() == ViewState.ACTIVE) {
             Session s = sessionService.getOpenSession(list.getSelectedValue().getId());

@@ -29,8 +29,6 @@ public class SessionRepository {
         Session session = new Session(nextId++, computerId, computerName, customerName,
             startTime, ratePerHour, null, false);
         sessions.add(session);
-        System.out.println("computer added in session");
-        System.out.println("computer ID : " + computerId + "\n");
         return session;
     }
 

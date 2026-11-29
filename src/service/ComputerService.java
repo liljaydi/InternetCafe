@@ -47,14 +47,13 @@ public class ComputerService {
 
     public void deleteComputer(Computer computer) {
         requireNoOpenSession(computer, "delete");
-        // TODO (later): decide what happens to the computer's past session history.
         repository.deleteById(computer.getId());
     }
 
-    // helper: "open" = active, or ended but not yet paid
+    // checks whether a computer is in session
     private void requireNoOpenSession(Computer computer, String action) {
         if (sessionRepository.findOpenByComputerId(computer.getId()) != null) {
-            throw new IllegalArgumentException(
+            throw new IllegalStateException(
                 "Cannot " + action + " a computer that has an open session.");
         }
     }

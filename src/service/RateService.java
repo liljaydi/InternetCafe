@@ -27,7 +27,8 @@ public class RateService {
                 throw new IllegalArgumentException(
                     "The " + entry.getKey() + " rate must be greater than 0.");
             }
-            getRate(entry.getKey()); // throws if the category is unknown
+            // throws if the category is unknown
+            getRate(entry.getKey());
         }
         for (Map.Entry<String, Double> entry : rates.entrySet()) {
             applyRate(entry.getKey(), entry.getValue());

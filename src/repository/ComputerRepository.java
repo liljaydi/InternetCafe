@@ -14,7 +14,9 @@ public class ComputerRepository {
     }
 
     public List<Computer> findAll() {
-        return new ArrayList<>(computers); // copy, so callers can't modify the stored list
+        // send a copy of the list so list can't be modified
+        // outside the class
+        return new ArrayList<>(computers);
     }
 
     public Computer findById(int id) {
@@ -24,7 +26,7 @@ public class ComputerRepository {
         return null;
     }
 
-    // creates the computer with the next id, stores it, and returns it
+    // add new computer in the list
     public Computer add(Computer computer) {
         computers.add(computer);
         return computer;
@@ -35,7 +37,6 @@ public class ComputerRepository {
         for (int i = 0; i < computers.size(); i++) {
             if (computers.get(i).getId() == computer.getId()) {
                 computers.set(i, computer);
-                System.out.println("replaced computer with the updated one\n");
                 return;
             }
         }
@@ -43,6 +44,5 @@ public class ComputerRepository {
 
     public void deleteById(int id) {
         computers.removeIf(c -> c.getId() == id);
-        System.out.println("succcesfully removed computer\n");
     }
 }
