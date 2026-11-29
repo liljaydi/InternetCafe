@@ -13,20 +13,20 @@ public class Main {
 
             // application logic (5 classes)
 
-            // computer repository - handles saving/deleting computers
-            // session repository - handles saving/deleting computer sessions
-            // computer service - executes CRUD operations and throws exceptions
+            // 1. computer repository - handles saving/deleting computers
+            // 2. session repository - handles saving/deleting computer sessions
+            // 3. computer service - executes CRUD operations and throws exceptions
             // (UI classes recieves and displays exceptions error)
-            // session service - executes CRUD operations for sessions
-            // rate service - manages rates for standard, gaming, and premium computers
+            // 4. session service - executes CRUD operations for sessions
+            // 5. rate service - manages rates for standard, gaming, and premium computers
 
             // the application has 5 object models
-            // Computer - super class (abstract)
-            // StandardComputer - subclass
-            // GamingComputer - subclass
-            // PremiumComputer - subclass
-            // (each subclass provides its own getHourlyRate() for giving its own rate)
-            // Session - a class for creating computer sessions
+            // 1. Computer - super class (abstract)
+            // 2. StandardComputer - subclass
+            // 3. GamingComputer - subclass
+            // 4. PremiumComputer - subclass
+            // (each subclass provides its own getHourlyRate() for giving its own price rate)
+            // 5. Session - a class for creating computer sessions
             
             ComputerRepository computerRepository = new ComputerRepository();
             SessionRepository sessionRepository = new SessionRepository();

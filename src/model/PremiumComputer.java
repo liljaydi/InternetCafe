@@ -3,7 +3,7 @@ package model;
 // premium computer
 
 public class PremiumComputer extends Computer {
-    private static double rate = 60.0;
+    private static double rate = 60.0; // can be updated
 
     public PremiumComputer(int id, String name, String category) {
         super(id, name, category);
