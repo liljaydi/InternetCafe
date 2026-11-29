@@ -6,6 +6,9 @@ import repository.SessionRepository;
 
 import java.util.List;
 
+// recieves request for adding new computers, updating, and deleting
+// (update creates a new computer and replace the old one)
+
 public class ComputerService {
     private static final int NO_ID = -1;
     private final ComputerRepository repository;

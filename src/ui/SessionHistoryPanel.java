@@ -9,6 +9,9 @@ import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.time.LocalDateTime;
 
+// this class is for session history UI (displays all computer sessions information)
+// computer name, customer (Walk-in by default), start time, end time, duration, rate/hr, and total
+
 public class SessionHistoryPanel extends JPanel {
     private final SessionService sessionService;
     private final DefaultTableModel tableModel;
@@ -23,7 +26,6 @@ public class SessionHistoryPanel extends JPanel {
         title.setFont(new Font("Arial", Font.BOLD, 24));
         add(title, BorderLayout.NORTH);
 
-        // read-only: no cell can be edited
         tableModel = new DefaultTableModel(new String[]{
             "Computer", "Customer", "Start", "End", "Duration", "Rate/hr", "Total"}, 0) {
             @Override
@@ -61,6 +63,5 @@ public class SessionHistoryPanel extends JPanel {
                 Formats.money(s.getCost(now))
             });
         }
-        // TODO (optional): show a "No finished sessions yet" message when the table is empty.
     }
 }

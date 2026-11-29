@@ -1,5 +1,9 @@
 package model;
 
+// computer as super class (abstract)
+// all subclasses are required to have the function getHourlyRate()
+// that returns the rate for each computer type
+
 public abstract class Computer {
     private final int id;
     private final String name;

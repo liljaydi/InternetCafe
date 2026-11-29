@@ -5,6 +5,8 @@ import model.Computer;
 import java.util.ArrayList;
 import java.util.List;
 
+// holds data for all computers saved
+
 public class ComputerRepository {
     private final List<Computer> computers = new ArrayList<>();
     private int nextId = 1;
@@ -14,7 +16,7 @@ public class ComputerRepository {
     }
 
     public List<Computer> findAll() {
-        // send a copy of the list so list can't be modified
+        // send a copy of the data so list will not be modified
         // outside the class
         return new ArrayList<>(computers);
     }

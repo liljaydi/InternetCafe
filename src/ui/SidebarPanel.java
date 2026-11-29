@@ -16,6 +16,7 @@ public class SidebarPanel extends JPanel {
         setBorder(new EmptyBorder(20, 20, 20, 20));
         setPreferredSize(new Dimension(220, 0));
 
+        // sidebar buttons
         JButton dashboard = new JButton("Dashboard");
         JButton computers = new JButton("Computer Manager");
         JButton sessions = new JButton("Sessions History");
@@ -24,6 +25,7 @@ public class SidebarPanel extends JPanel {
         computers.setMaximumSize(new Dimension(180, 30));
         sessions.setMaximumSize(new Dimension(180, 30));
 
+        // give each buttons functions to execute (displaying the corresponding panel)
         dashboard.addActionListener(e -> onNavigate.accept(PAGE_DASHBOARD));
         computers.addActionListener(e -> onNavigate.accept(PAGE_COMPUTERS));
         sessions.addActionListener(e -> onNavigate.accept(PAGE_SESSIONS));

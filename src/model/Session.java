@@ -3,6 +3,11 @@ package model;
 import java.time.Duration;
 import java.time.LocalDateTime;
 
+// this class is for sessions
+// creating a sessions should provide all needed informations
+// session is used for dashboard UI (displaying the current state of the session)
+// and in session history (ended and paid sessions)
+
 public class Session {
     private final int id;
     private final int computerId;

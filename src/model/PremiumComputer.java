@@ -1,5 +1,7 @@
 package model;
 
+// premium computer
+
 public class PremiumComputer extends Computer {
     private static double rate = 60.0;
 

@@ -4,6 +4,8 @@ import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
+// Utility class for formatting durations, dates, and monetary values for display.
+
 final class Formats {
     private static final DateTimeFormatter DATE_TIME = DateTimeFormatter.ofPattern("MMM d, h:mm a");
 
@@ -17,8 +19,7 @@ final class Formats {
     static String dateTime(LocalDateTime t) {
         return t.format(DATE_TIME);
     }
-
-    // TODO (optional): add a currency symbol here.
+    
     static String money(double amount) {
         return String.format("%.2f", amount);
     }

@@ -6,6 +6,8 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+// holds data for the sessions
+
 public class SessionRepository {
     private final List<Session> sessions = new ArrayList<>();
     private int nextId = 1;
@@ -14,7 +16,8 @@ public class SessionRepository {
         return new ArrayList<>(sessions);
     }
 
-    // the computer's open session: active, or ended but not yet paid. Null if none
+    // return the computer that is in session or pending (unpaid)
+    // return null if not
     public Session findOpenByComputerId(int computerId) {
         for (Session s : sessions) {
             if (s.getComputerId() == computerId && (s.isActive() || !s.isPaid())) {

@@ -10,6 +10,9 @@ import javax.swing.JTable;
 import javax.swing.table.TableCellEditor;
 import javax.swing.table.TableCellRenderer;
 
+// helper class for ComputerManagerPanel configures the UI 
+// for buttons inside each computers list (update and delete buttons)
+
 public class TableButtons {
     private static final Dimension ACTION_BTN_SIZE = new Dimension(62, 24);
 

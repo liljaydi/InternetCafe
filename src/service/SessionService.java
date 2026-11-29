@@ -10,6 +10,9 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
+// recieves all request for starting new sessions, ending sessions, and confirming payments
+// this also handles the session history (saving ended sessions)
+
 public class SessionService {
     private static final String DEFAULT_CUSTOMER = "Walk-in";
 

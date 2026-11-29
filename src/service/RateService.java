@@ -7,6 +7,9 @@ import model.StandardComputer;
 import java.util.List;
 import java.util.Map;
 
+// recieves request for updating new rates per computer type
+// by default standard computer is 30/hr, gaming for 45/hr, and premium for 60/hr
+
 public class RateService {
     public static final List<String> CATEGORIES = List.of("Standard", "Gaming", "Premium");
 

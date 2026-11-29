@@ -40,6 +40,7 @@ public class ComputerManagerPanel extends JPanel {
     public ComputerManagerPanel(ComputerService service, RateService rateService) {
         this.service = service;
 
+        // creates a panel for computers list, add computers, and rate panel
         setLayout(new BorderLayout(15, 15));
         setBorder(new EmptyBorder(20, 0, 20, 20));
 
@@ -48,10 +49,14 @@ public class ComputerManagerPanel extends JPanel {
         add(title, BorderLayout.NORTH);
 
         JPanel content = new JPanel(new BorderLayout(15, 15));
+
+        // createListPanel() creates the panel for displaying all computers
+        // createRightPanel() creates the panel for displaying add computer, and rate panel
+        
         content.add(createListPanel(), BorderLayout.CENTER);
         content.add(createRightPanel(rateService), BorderLayout.EAST);
-        add(content, BorderLayout.CENTER);
 
+        add(content, BorderLayout.CENTER);
         updateFormMode();
         refreshTable();
     }

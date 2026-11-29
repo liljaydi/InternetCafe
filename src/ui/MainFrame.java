@@ -23,10 +23,14 @@ public class MainFrame extends JFrame {
         ComputerManagerPanel computers = new ComputerManagerPanel(computerService, rateService);
         SessionHistoryPanel history = new SessionHistoryPanel(sessionService);
 
+        // adds Dashboard Panel, Computer Manager Panel, and Session History Panel
+        // in the main screen of the application (only one is displayed per action)
+
         contentPanel.add(dashboard, SidebarPanel.PAGE_DASHBOARD);
         contentPanel.add(computers, SidebarPanel.PAGE_COMPUTERS);
         contentPanel.add(history, SidebarPanel.PAGE_SESSIONS);
 
+        // Sidebar Panel execute what panel to display
         SidebarPanel sidebar = new SidebarPanel(page -> {
             // this updates the dashboard UI everytime we navigate to dashboard
             if (page.equals(SidebarPanel.PAGE_DASHBOARD)) {
@@ -36,7 +40,7 @@ public class MainFrame extends JFrame {
                 history.refresh();
             }
             // handles the actual switching
-            // page corresponds to what panel to display
+            // 'page' corresponds to what panel to display
             cardLayout.show(contentPanel, page);
         });
 

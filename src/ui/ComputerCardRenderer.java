@@ -9,7 +9,9 @@ import javax.swing.border.EmptyBorder;
 import java.awt.*;
 import java.time.LocalDateTime;
 
-// computer box layout in dashboard
+// this class is for rendering each boxes (computers) seen in the dashboard
+// configures boxes colors: green (available), red (occupied), and yellow (pending payment)
+
 public class ComputerCardRenderer extends JPanel implements ListCellRenderer<Computer> {
     private static final Color AVAILABLE = new Color(46, 160, 90);
     private static final Color IN_USE = new Color(200, 60, 60);

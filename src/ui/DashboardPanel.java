@@ -37,6 +37,9 @@ public class DashboardPanel extends JPanel {
         this.computerService = computerService;
         this.sessionService = sessionService;
 
+        // creates a panel for computers state (computers are displayes as boxes in dashboard)
+        // and for starting/ending session, as well as payment summary 
+        
         setLayout(new BorderLayout(15, 15));
         setBorder(new EmptyBorder(20, 0, 20, 20));
 
@@ -45,10 +48,13 @@ public class DashboardPanel extends JPanel {
         add(title, BorderLayout.NORTH);
 
         JPanel content = new JPanel(new BorderLayout(15, 15));
+
+        // createBoxPanel() creates the panel for displaying computers
+        // createFormPanel() creates the form for making sessions
+
         content.add(createBoxesPanel(), BorderLayout.CENTER);
         content.add(createFormPanel(), BorderLayout.EAST);
         add(content, BorderLayout.CENTER);
-
         refresh();
 
         // once per second: redraw the boxes, update elapsed time, and calculate cost

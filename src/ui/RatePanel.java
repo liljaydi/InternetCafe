@@ -9,6 +9,8 @@ import java.text.ParseException;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+// displays the UI for configuring computer rates (standard, gaming, premium)
+
 public class RatePanel extends JPanel {
     private final RateService rateService;
     private final Map<String, JSpinner> spinners = new LinkedHashMap<>();
@@ -41,7 +43,6 @@ public class RatePanel extends JPanel {
         }
 
         JLabel note = new JLabel("New rates apply to sessions started later.");
-        // note.setFont(note.getFont().deriveFont(Font.ITALIC, 11f));
         gbc.gridy = row++;
         gbc.gridx = 0; gbc.gridwidth = 3; gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.insets = new Insets(8, 0, 4, 0);
